@@ -1,16 +1,30 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home | Zack Roland" current="home">
+	<link rel="stylesheet" href="../styles/index-styles.css">
+	<picture>
+		<source srcset="../assets/imgs/original/head-shot/headshot.jpeg" media="(orientation: portrait)">
+		<img src="../assets/imgs/original/head-shot/headshot.jpeg" alt="Zack's headshot">
+	</picture>
+	<hgroup id="introduction" aria-labelledby="introduction">
+		<h1 id="name" aria-labelledby="name">Hi, I'm Zack</h1>
+		<p id="job-specialization" aria-labelledby="job-specialization">
+			<strong>Front-end Web Developer</strong>
+		</p>
+	</hgroup>
+	<math>
+		<mrow>
+			<mi>E</mi>
+			<mo>=</mo>
+			<mi>m</mi>
+			<msup>
+			<mi>c</mi>
+			<mn>2</mn>
+			</msup>
+		</mrow>
+	</math>
+	<label for="degree">Degree Progress:</label>
+	<progress id="degree" max="100" value="83.3">83.3%</progress>
+</BaseLayout>

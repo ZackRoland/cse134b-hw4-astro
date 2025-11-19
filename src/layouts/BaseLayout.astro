@@ -1,0 +1,37 @@
+---
+import Navbar from "../components/Navbar.astro";
+
+const {
+  title = "Zack Roland",
+  current = "home"
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/styles/colors.css" />
+    <link rel="stylesheet" href="/styles/main-styles.css" />
+   
+
+    <script src="/scripts/theme-toggle.js" defer></script>
+    <script src="/scripts/view-transitions.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <Navbar current={current} />
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>&copy; {new Date().getFullYear()} Zack Roland</p>
+    </footer>
+  </body>
+</html>

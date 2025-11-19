@@ -1,0 +1,59 @@
+---
+const { current = "" } = Astro.props;
+---
+<nav id="navigation">
+    <ul>
+      <li class="logo">
+        <a href="/" aria-current={current === "home" ? "page" : undefined}>ZR</a>
+      </li>
+      <li>
+        <a href="/" aria-current={current === "home" ? "page" : undefined}>Home</a>
+      </li>
+      <li>
+        <a href="/about" aria-current={current === "about" ? "page" : undefined}>About</a>
+      </li>
+      <li>
+        <a href="/projects" aria-current={current === "projects" ? "page" : undefined}>Projects</a>
+      </li>
+      <li>
+        <a href="/contact" aria-current={current === "contact" ? "page" : undefined}>Contact Me</a>
+      </li>
+      <li class="theme-menu">
+        <details>
+            <summary id="theme-menu-heading">Theme</summary>
+            <ul>
+                <li>
+                    <button type="button" data-theme="light" aria-label="Use light theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="4" />
+                          <line x1="12" y1="1"  x2="12" y2="4"  />
+                          <line x1="12" y1="20" x2="12" y2="23" />
+                          <line x1="1"  y1="12" x2="4"  y2="12" />
+                          <line x1="20" y1="12" x2="23" y2="12" />
+                          <line x1="4.2"  y1="4.2"  x2="6.3"  y2="6.3"  />
+                          <line x1="17.7" y1="17.7" x2="19.8" y2="19.8" />
+                          <line x1="4.2"  y1="19.8" x2="6.3"  y2="17.7" />
+                          <line x1="17.7" y1="6.3"  x2="19.8" y2="4.2"  />
+                        </svg>
+                      </button>
+                </li>
+                <li>
+                    <button type="button" data-theme="dark" aria-label="Use dark theme">
+                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M18.5 15.5A7 7 0 0 1 9 5.5
+                                   A6 6 0 1 0 18.5 15.5Z" />
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </details>
+      </li>
+    </ul>
+</nav>
+<button aria-label="Open menu" popovertarget="main-menu"></button>
+<menu id="main-menu" popover hidden>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./about.html">About</a></li>
+    <li><a href="./projects.html">Projects</a></li>
+    <li><a href="./contact.html">Contact Me</a></li>
+</menu>
